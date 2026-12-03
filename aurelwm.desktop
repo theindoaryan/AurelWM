@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=AurelWM
+Comment=An elegant, antique-gilded Wayland compositor
+Exec=swc-launch aurelwm
+Type=Application
+DesktopNames=AurelWM

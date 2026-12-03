@@ -1,0 +1,163 @@
+.Dd December 2, 2026
+.Dt AURELWM 1
+.Os
+.Sh NAME
+.Nm aurelwm
+.Nd elegant, antique-gilded Wayland compositor built on neuswc
+.Sh SYNOPSIS
+.Nm swc-launch
+.Nm aurelwm
+.Pp
+.Nm
+.Op Fl v
+.Sh DESCRIPTION
+.Nm
+is a small tiling and floating Wayland compositor written in C on top of the
+neuswc library.
+It draws every window inside a pair of muted gold borders, called
+.Em gilds ,
+and otherwise stays out of the way.
+.Pp
+.Nm
+has no status bar, no configuration file parser, no IPC and no audio or
+brightness handling.
+There is no D-Bus or PipeWire dependency.
+Bind a key to a program instead.
+All configuration is done by editing
+.Pa config.h
+and
+.Pa theme.h
+and recompiling, in the manner of suckless software.
+.Pp
+Start it from a virtual terminal through
+.Xr swc-launch 1 ,
+which handles the VT and DRM devices:
+.Pp
+.Dl $ swc-launch aurelwm
+.Pp
+The options are as follows:
+.Bl -tag -width Ds
+.It Fl v
+Print the version and exit.
+.El
+.Sh THE GILDS
+Each window is framed by two borders: a thin inner gild next to the window and
+a wider outer gild around it.
+The focused window wears pale gold inside and antique gold outside.
+Resting windows wear bronze and dark bronze.
+Fullscreen windows have no gilds.
+Colors and widths are named in
+.Pa theme.h .
+.Sh LAYOUTS
+.Bl -tag -width Ds
+.It Cm tile
+One or more master windows on the left, the rest stacked on the right.
+.It Cm monocle
+One window fills the screen; the focused window is the one shown.
+.It Cm grid
+Windows are arranged in rows and columns as square as possible.
+.It Cm float
+Windows are not arranged and may be moved freely.
+.El
+.Pp
+A new window becomes the master.
+Windows with a parent, such as dialogs, open floating.
+.Sh KEY BINDINGS
+In the default configuration the modifier is the Super (logo) key.
+.Bl -tag -width "Super+Shift+Return" -compact
+.It Super+Return
+Open the terminal,
+.Xr foot 1 .
+.It Super+p
+Open the launcher,
+.Xr bemenu-run 1 ,
+colored to match the gilds.
+.It Super+j , Super+k
+Focus the next or previous window.
+.It Super+Shift+j , Super+Shift+k
+Move the focused window down or up the tiling order.
+.It Super+Shift+Return
+Promote the focused window to master.
+.It Super+Shift+c
+Close the focused window.
+.It Super+Shift+Space
+Toggle floating for the focused window.
+.It Super+Shift+f
+Toggle fullscreen for the focused window.
+.It Super+h , Super+l
+Shrink or grow the master area.
+.It Super+i , Super+o
+Add or remove a master window.
+.It Super+t , Super+m , Super+g , Super+f
+Select the tile, monocle, grid or float layout.
+.It Super+Space
+Cycle through the layouts.
+.It Super+, , Super+.
+Focus the previous or next monitor.
+.It Super+Shift+, , Super+Shift+.
+Send the focused window to the previous or next monitor.
+.It Super+1 to Super+9
+View a tag.
+.It Super+0
+View all tags.
+.It Super+Shift+1 to Super+Shift+9
+Send the focused window to a tag.
+.It Super+Shift+q
+Quit
+.Nm .
+.El
+.Sh MOUSE BINDINGS
+.Bl -tag -width "Super+Right" -compact
+.It Super+Left
+Move the window under the pointer; it becomes floating.
+.It Super+Right
+Resize the window under the pointer; it becomes floating.
+.It Super+Middle
+Toggle floating.
+.El
+.Pp
+Focus follows the pointer.
+.Sh WINDOW RULES
+The
+.Va rules
+table in
+.Pa config.h
+matches the
+.Va app_id
+of a window and can assign it to tags or make it float.
+.Sh ENVIRONMENT
+.Bl -tag -width XDG_RUNTIME_DIR
+.It Ev XDG_RUNTIME_DIR
+Must be set; the Wayland socket is created there.
+.It Ev WAYLAND_DISPLAY
+Set by
+.Nm
+for the programs it starts.
+.El
+.Sh FILES
+.Bl -tag -width "config.h"
+.It Pa config.h
+Programs, key and button bindings, layouts and window rules.
+.It Pa theme.h
+Palette, gilds and gaps.
+.El
+.Sh EXAMPLES
+Change the terminal by editing
+.Va termcmd
+in
+.Pa config.h ,
+then rebuild and install:
+.Bd -literal -offset indent
+$ bmake
+$ doas bmake install
+.Ed
+.Sh SEE ALSO
+.Xr foot 1 ,
+.Xr bemenu 1 ,
+.Xr doas 1 ,
+.Xr bmake 1
+.Sh AUTHORS
+The AurelWM contributors.
+.Sh BUGS
+Floating windows return to a centered default position when floating is
+toggled off and on, or when leaving fullscreen.
